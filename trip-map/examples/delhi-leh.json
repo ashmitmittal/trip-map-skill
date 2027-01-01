@@ -66,8 +66,8 @@
    "photo_query": "India Gate New Delhi",
    "photo_picks": [
     2,
-    0,
-    3
+    9,
+    0
    ],
    "about": "India's capital territory, spread along the Yamuna. This route starts at India Gate."
   },
@@ -112,8 +112,8 @@
    "photo_query": "Chandigarh Sukhna Lake",
    "photo_picks": [
     1,
-    0,
-    4
+    6,
+    5
    ],
    "about": "A planned city and union territory near the foot of the Shivalik hills, and the shared capital of Punjab and Haryana."
   },
@@ -137,8 +137,7 @@
    "photo_query": "Mandi Himachal Pradesh town Beas",
    "photo_picks": [
     0,
-    1,
-    2
+    1
    ],
    "about": "A district headquarters town on the Beas in Himachal Pradesh, formerly known as Mandav Nagar."
   },
@@ -161,9 +160,9 @@
    "wiki": "Manali, Himachal Pradesh",
    "photo_query": "Manali Himachal Pradesh town",
    "photo_picks": [
-    5,
-    4,
-    2
+    3,
+    1,
+    0
    ],
    "about": "A resort town at the northern end of the Kullu Valley, on the Beas River."
   },
@@ -182,8 +181,8 @@
    "photo_query": "Atal Tunnel Rohtang portal",
    "photo_picks": [
     0,
-    7,
-    3
+    6,
+    1
    ],
    "about": "A 9.02 km road tunnel between Manali and Keylong that bypasses Rohtang Pass in the eastern Pir Panjal range."
   },
@@ -203,9 +202,9 @@
    "wiki": "Sissu",
    "photo_query": "Sissu Lahaul",
    "photo_picks": [
-    1,
-    4,
-    8
+    0,
+    3,
+    7
    ],
    "about": "A small town in the Lahaul valley on the right bank of the Chandra river, around 40 km from Manali."
   },
@@ -228,9 +227,9 @@
    "wiki": "Keylong",
    "photo_query": "Keylong Lahaul",
    "photo_picks": [
-    1,
-    3,
-    0
+    0,
+    8,
+    2
    ],
    "about": "The administrative centre of Lahaul and Spiti district, 71 km north of Manali through the Atal Tunnel. Also spelt Kyelang."
   },
@@ -250,8 +249,8 @@
    "photo_query": "Jispa",
    "photo_picks": [
     1,
-    0,
-    3
+    2,
+    7
    ],
    "about": "A village of about 200 people on the banks of the Bhaga River, roughly 20 km north of Keylong."
   },
@@ -269,9 +268,9 @@
    "wiki": "Darcha",
    "photo_query": "Darcha Lahaul",
    "photo_picks": [
-    0,
-    2,
-    6
+    5,
+    3,
+    9
    ],
    "about": "A pair of villages on the Bhaga River in Lahaul, 7 km beyond Jispa."
   },
@@ -287,9 +286,9 @@
    "wiki": "Suraj Tal",
    "photo_query": "Suraj Tal lake",
    "photo_picks": [
-    3,
     0,
-    4
+    1,
+    2
    ],
    "about": "An 800 m long lake just below Baralacha La, also called Tso Kamtsi. It is among the highest lakes in India."
   },
@@ -306,9 +305,9 @@
    "wiki": "Bara-lacha la",
    "photo_query": "Baralacha La",
    "photo_picks": [
-    0,
     7,
-    1
+    2,
+    4
    ],
    "about": "A high pass linking Lahaul with Ladakh. Suraj Tal lies just below it on the Lahaul side."
   },
@@ -327,9 +326,9 @@
    "wiki": "Sarchu",
    "photo_query": "Sarchu",
    "photo_picks": [
-    0,
-    8,
-    4
+    3,
+    2,
+    0
    ],
    "about": "A major halt with tented accommodation on the boundary between Himachal Pradesh and Ladakh, between Baralacha La and Lachung La."
   },
@@ -345,6 +344,7 @@
    "wiki": "Gata Loops",
    "photo_query": "Gata Loops",
    "photo_picks": [
+    2,
     0,
     3
    ],
@@ -361,10 +361,13 @@
    "tip": "Do not linger. Lachung La is next and higher.",
    "has": [],
    "wiki": "Nakee La",
-   "photo_query": "Nakee La",
+   "photo_query": [
+    "Nakeela pass",
+    "Nakee La pass Ladakh",
+    "Nakila Leh Manali Highway"
+   ],
    "photo_picks": [
-    4,
-    2
+    0
    ],
    "about": "The pass at the top of the Gata Loops climb. The road dips after it, then rises again to Lachung La."
   },
@@ -382,7 +385,6 @@
    "wiki": "Lachulung La",
    "photo_query": "Lachulung La",
    "photo_picks": [
-    1,
     0
    ],
    "about": "A motorable pass at about 5,059 m in Ladakh, also written Lachulung La, 54 km north of Sarchu."
@@ -402,9 +404,9 @@
    "wiki": "Pang, Ladakh",
    "photo_query": "Pang Ladakh Leh Manali",
    "photo_picks": [
-    2,
-    0,
-    3
+    1,
+    3,
+    7
    ],
    "about": "A cluster of dhaba tents and an army transit camp at the foot of the climb to the More Plains."
   },
@@ -421,8 +423,7 @@
    "wiki": "More plains",
    "photo_query": "More Plains Ladakh",
    "photo_picks": [
-    0,
-    7
+    0
    ],
    "about": "A plateau the highway crosses for about 40 km. Its local name, Kiang Chu Thang, means a plain where the kiang, the Tibetan wild ass, finds no water."
   },
@@ -440,8 +441,8 @@
    "photo_query": "Taglang La",
    "photo_picks": [
     0,
-    5,
-    8
+    8,
+    7
    ],
    "about": "A high mountain pass at 5,328 m in Leh district, on the Leh–Manali Highway. Also written Taglang La."
   },
@@ -460,9 +461,9 @@
    "wiki": "Upshi",
    "photo_query": "Upshi Ladakh",
    "photo_picks": [
+    1,
     0,
-    4,
-    6
+    3
    ],
    "about": "A village and road junction in the Indus valley, 47 km southeast of Leh."
   },
@@ -482,8 +483,8 @@
    "wiki": "Karu, Ladakh",
    "photo_query": "Karu Ladakh",
    "photo_picks": [
-    0,
-    5
+    1,
+    0
    ],
    "about": "A town and military base on the bank of the Indus, 34 km southeast of Leh. Also spelt Kharu."
   },
@@ -503,8 +504,8 @@
    "photo_query": "Thikse Monastery",
    "photo_picks": [
     0,
-    5,
-    6
+    6,
+    4
    ],
    "about": "A Buddhist monastery of the Gelug school on a hilltop about 19 km east of Leh.",
    "via": false
@@ -528,9 +529,9 @@
    "wiki": "Leh",
    "photo_query": "Leh city view",
    "photo_picks": [
-    1,
-    6,
-    0
+    2,
+    0,
+    5
    ],
    "about": "The largest city and joint capital of Ladakh, and its capital since the medieval period."
   }

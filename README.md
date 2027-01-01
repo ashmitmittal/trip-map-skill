@@ -4,6 +4,8 @@ A Claude skill that turns "I'm going from A to B" into an interactive 3D satelli
 
 Google Maps gives you a line and an arrival time. This gives you the trip: where to stop and why, how the days split, where the fuel runs out, where to eat and sleep, and a fly-through of the whole road.
 
+**[Open the live demo: Delhi to Leh by motorcycle](https://ashmitmittal.github.io/trip-map-skill/delhi-leh/)**. It is the page the skill built from `trip-map/examples/delhi-leh.json`, and it works on a phone.
+
 ![Overview: route, stops and altitude strip](docs/overview.png)
 
 ![A stop close up, with its photo card](docs/stop.png)
@@ -21,6 +23,22 @@ Google Maps gives you a line and an arrival time. This gives you the trip: where
 ## Install
 
 You need [Claude Code](https://claude.com/claude-code), Python 3.9 or newer, and an internet connection. Google Chrome is optional; with it the skill can look at photo contact sheets and screenshot the finished page.
+
+One line, if you have Node.js:
+
+```bash
+npx skills add ashmitmittal/trip-map-skill -g -a claude-code -y
+```
+
+This copies the skill to `~/.claude/skills/trip-map`. Restart Claude Code so it picks the skill up.
+
+Or let Claude do it. Paste this into Claude Code:
+
+```
+Install the skill from https://github.com/ashmitmittal/trip-map-skill and make me a trip map from Delhi to Leh by bike
+```
+
+Or by hand, without Node.js:
 
 ```bash
 git clone https://github.com/ashmitmittal/trip-map-skill.git
