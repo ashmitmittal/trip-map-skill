@@ -92,16 +92,28 @@ def fetch(url, data=None, timeout=60):
         return r.read()
 
 
+def refused(out):
+    # Wikimedia answers 200 with {"error": {...}} when search is too busy, so it must not be cached as a result.
+    return isinstance(out, dict) and isinstance(out.get("error"), dict)
+
+
 def api(ctx, name, url, data=None, pause=1.2, timeout=60, tries=5, binary=False):
     path = os.path.join(ctx.cache, name)
     if os.path.exists(path):
         raw = open(path, "rb").read()
-        return raw if binary else json.loads(raw)
+        out = raw if binary else json.loads(raw)
+        if not refused(out):
+            return out
     host = urllib.parse.urlparse(url).netloc
     for attempt in range(tries):
         try:
             raw = fetch(url, data, timeout)
             out = raw if binary else json.loads(raw)
+            if refused(out):
+                wait = 15 * (attempt + 1)
+                log(f"  {host} is busy ({out['error'].get('code', 'error')}); waiting {wait}s")
+                time.sleep(wait)
+                continue
             open(path, "wb").write(raw)
             time.sleep(pause)
             return out
@@ -704,7 +716,15 @@ def commons(ctx, name, **gen):
     base = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 960,
             "iiextmetadatafilter": "Artist|LicenseShortName|ImageDescription"}
     base.update(gen)
-    d = api(ctx, name, "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(base), pause=1.6) or {}
+    # Wikipedia's file search returns the same Commons files and stays up when Commons search is too busy.
+    hosts = ["commons.wikimedia.org"] + (["en.wikipedia.org"] if gen.get("generator") == "search" else [])
+    d = None
+    for host in sorted(hosts, key=lambda h: FAILS.get(h, 0)):
+        d = api(ctx, name, f"https://{host}/w/api.php?" + urllib.parse.urlencode(base), pause=1.6, tries=2 if len(hosts) > 1 else 5)
+        if d is not None:
+            break
+        FAILS[host] = FAILS.get(host, 0) + 1
+    d = d or {}
     out = []
     for p in sorted(d.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99)):
         ii = (p.get("imageinfo") or [{}])[0]
