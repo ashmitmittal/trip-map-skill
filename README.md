@@ -1,16 +1,28 @@
 # trip-map
 
-A Claude skill that turns "I'm going from A to B" into an interactive 3D satellite trip map, as one HTML file you can open, click through and share.
+Tell Claude where you are going and get an interactive 3D map of the trip: the real road, where to stop and why, a day-by-day plan, and where to find fuel, food and a place to sleep.
 
-Google Maps gives you a line and an arrival time. This gives you the trip: where to stop and why, how the days split, where the fuel runs out, where to eat and sleep, and a fly-through of the whole road.
-
-**[Open the live demo: Delhi to Leh by motorcycle](https://ashmitmittal.github.io/trip-map-skill/delhi-leh/)**. It is the page the skill built from `trip-map/examples/delhi-leh.json`, and it works on a phone.
+**[See a live example: Delhi to Leh by motorcycle](https://ashmitmittal.github.io/trip-map-skill/delhi-leh/)**. It works on a phone.
 
 ![Overview: route, stops and altitude strip](docs/overview.png)
 
-![A stop close up, with its photo card](docs/stop.png)
+**Want one for your own trip?** Open [Claude Code](https://claude.com/claude-code), paste this line and change the two places:
 
-## What the page has
+```
+Install the skill from https://github.com/ashmitmittal/trip-map-skill and make me a trip map from Delhi to Leh by bike
+```
+
+Claude installs the skill, plans the route and opens the map. You get one file you can open on any device and send to friends. A short drive takes about 15 minutes, a long trip longer.
+
+The stops and tips are suggestions written by AI, so confirm fuel, road status and permits before you travel.
+
+---
+
+## Technical details
+
+Everything below is for people who want to install the skill by hand, see how it works or change it.
+
+### What the page has
 
 - Satellite map with 3D terrain and the real road route
 - Hand-picked stops with photos, a reason to stop and one practical tip each
@@ -20,7 +32,9 @@ Google Maps gives you a line and an arrival time. This gives you the trip: where
 - Play Trip: a fly-through of the route at 1×, 2× or 4×
 - Everything in a single HTML file, no account and no API key
 
-## Install
+![A stop close up, with its photo card](docs/stop.png)
+
+### Install
 
 You need [Claude Code](https://claude.com/claude-code), Python 3.9 or newer, and an internet connection. Google Chrome is optional; with it the skill can look at photo contact sheets and screenshot the finished page.
 
@@ -32,12 +46,6 @@ npx skills add ashmitmittal/trip-map-skill -g -a claude-code -y
 
 This copies the skill to `~/.claude/skills/trip-map`. Restart Claude Code so it picks the skill up.
 
-Or let Claude do it. Paste this into Claude Code:
-
-```
-Install the skill from https://github.com/ashmitmittal/trip-map-skill and make me a trip map from Delhi to Leh by bike
-```
-
 Or by hand, without Node.js:
 
 ```bash
@@ -46,7 +54,7 @@ mkdir -p ~/.claude/skills
 cp -r trip-map-skill/trip-map ~/.claude/skills/
 ```
 
-## Use
+### Use
 
 Start Claude Code and ask for a trip in plain words:
 
@@ -60,7 +68,7 @@ I'm driving from Noida to Gurugram this Saturday. Map it with a few good places 
 
 Claude researches the route, picks the stops, builds the page and opens it. A short city drive takes around 15 minutes; a long multi-day trip takes longer, mostly waiting on free public map and photo services.
 
-## How it works
+### How it works
 
 The work is split in two:
 
@@ -69,15 +77,15 @@ The work is split in two:
 
 `trip-map/references/trip-format.md` documents every field of `trip.json`, and `trip-map/examples/delhi-leh.json` is a full 23-stop example.
 
-## Status
+### Status
 
 Built and tested on macOS with Claude Code, on two routes: Delhi to Leh (963 km over mountain passes) and Noida to Gurugram (48 km city drive). It has not been tested on Windows, on Linux or in the Claude apps.
 
-## Check before you travel
+### Check before you travel
 
 The stops, tips and warnings are written by an AI model from web research, and the pumps, stays and eateries come from OpenStreetMap, which can be incomplete or out of date. Treat the page as a plan to verify, especially for fuel range, road closures, permits and altitude.
 
-## Data and credits
+### Data and credits
 
 The skill and the pages it builds rely on free public services. Their terms and fair-use limits apply to you when you use it:
 
@@ -89,6 +97,6 @@ The skill and the pages it builds rely on free public services. Their terms and 
 
 The engine sends requests slowly and caches every answer so it stays within these services' limits. Please keep it that way if you change it.
 
-## Licence
+### Licence
 
 MIT. See [LICENSE](LICENSE).
